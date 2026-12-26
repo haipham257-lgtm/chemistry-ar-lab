@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103d41">
+  <meta name="description" content="Khám phá cấu trúc phân tử carbohydrate bằng mô hình 3D và thực tế tăng cường.">
+  <title>Chemistry AR Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Chuyển đến nội dung</a>
+  <header class="topbar">
+    <div class="shell navbar">
+      <a class="brand" href="#main" aria-label="Chemistry AR Lab – trang chủ">
+        <span class="brand-icon" aria-hidden="true">⚛</span>
+        <span>Chemistry <strong>AR Lab</strong><small>Hóa học THPT · GDPT 2018</small></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#library">Thư viện</a><a href="#quiz">Ôn tập</a><a href="#guide">Hướng dẫn AR</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">HỌC HÓA BẰNG MÔ HÌNH KHÔNG GIAN</p>
+        <h1>Khám phá thế giới<br>phân tử <em>3D & AR</em></h1>
+        <p class="intro-copy">Quan sát cấu trúc, kết nối kiến thức và tự kiểm tra mức độ hiểu bài. Mô hình có thể xoay, thu phóng và đặt trong không gian thực trên thiết bị hỗ trợ.</p>
+      </div>
+      <div class="intro-orbit" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div><div class="orb orb5"></div><span>3D</span></div>
+    </section>
+    <section class="grade-section" aria-label="Chọn khối lớp">
+      <div class="grade-tabs" role="group" aria-label="Khối lớp">
+        <button class="grade" data-grade="10" aria-pressed="false">Hóa học 10</button>
+        <button class="grade" data-grade="11" aria-pressed="false">Hóa học 11</button>
+        <button class="grade active" data-grade="12" aria-pressed="true">Hóa học 12</button>
+      </div>
+      <p id="grade-summary" class="grade-summary">Carbohydrate · Glucose, fructose và saccharose</p>
+    </section>
+    <section id="library" class="library">
+      <div class="section-heading"><div><h2>Thư viện phân tử</h2><p id="library-context">Chọn phân tử để quan sát và tìm hiểu.</p></div><span class="counter">3 phân tử</span></div>
+      <div id="molecule-list" class="molecule-list" role="group" aria-label="Chọn phân tử"></div>
+      <div class="lab-grid">
+        <article class="panel viewer-panel">
+          <div class="panel-header">
+            <div><p class="mini-label">MÔ HÌNH KHÔNG GIAN</p><h2 id="viewer-title">β-D-glucose</h2></div>
+            <span class="mode-label" id="mode-label">3D</span>
+          </div>
+          <div class="model-stage" id="model-stage">
+            <model-viewer id="model-viewer" class="hidden"
+              alt="Mô hình phân tử 3D" camera-controls touch-action="pan-y"
+              ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"
+              auto-rotate rotation-per-second="14deg" shadow-intensity="0.5"
+              camera-orbit="35deg 75deg auto" min-field-of-view="15deg" max-field-of-view="55deg"
+              exposure="1.1"></model-viewer>
+            <canvas id="fallback-canvas" class="hidden" tabindex="0" aria-label="Mô hình 3D dự phòng, dùng phím mũi tên để xoay"></canvas>
+            <div id="stage-placeholder" class="placeholder" role="status">
+              <div class="placeholder-icon" aria-hidden="true">⚛</div>
+              <h3>Đang chuẩn bị mô hình</h3><p>Vui lòng chờ trong giây lát.</p>
+            </div>
+            <div id="stage-tag" class="stage-tag hidden">Kéo để xoay · Cuộn để thu phóng</div>
+          </div>
+          <div class="viewer-controls">
+            <div class="controls-left" aria-label="Điều khiển mô hình">
+              <button type="button" id="zoom-out" class="icon-btn" disabled aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+              <button type="button" id="zoom-in" class="icon-btn" disabled aria-label="Phóng to" title="Phóng to">+</button>
+              <button type="button" id="reset-view" class="control-btn" disabled>Đặt lại</button>
+              <button type="button" id="rotate-toggle" class="control-btn active" aria-pressed="true" disabled><span class="switch-dot"></span> Tự xoay</button>
+            </div>
+            <button id="ar-btn" class="primary-btn" disabled>◈ &nbsp; Trải nghiệm AR</button>
+          </div>
+          <div class="legend" aria-label="Màu nguyên tử"><span><i class="atom c"></i>Carbon</span><span><i class="atom h"></i>Hydrogen</span><span><i class="atom o"></i>Oxygen</span></div>
+          <div id="model-status" class="status" role="status" aria-live="polite">Đang kiểm tra mô hình.</div>
+          <div class="model-source"><div id="source-note"></div><label class="upload-label" for="model-upload">Nạp GLB từ thiết bị</label><input type="file" id="model-upload" accept=".glb,model/gltf-binary" class="visually-hidden"><button type="button" id="restore-model" class="text-btn hidden">Dùng tệp trong thư mục models</button></div>
+        </article>
+        <aside class="panel info-panel" aria-labelledby="info-title">
+          <div class="info-head"><p class="mini-label">THÔNG TIN HÓA HỌC</p><h2 id="info-title">Glucose</h2><span id="molecule-type" class="type-pill"></span></div>
+          <div class="formula-block"><span>Công thức phân tử</span><strong id="formula"></strong><span id="mass"></span></div>
+          <div class="structure-block"><h3>Công thức cấu tạo</h3><div id="structure" class="structure"></div><p id="structure-note"></p></div>
+          <div class="knowledge-block"><h3>Kiến thức trọng tâm</h3><ul id="knowledge"></ul></div>
+          <div class="learning-note"><strong id="focus-title">Góc quan sát</strong><p id="focus"></p></div>
+          <a class="inline-link" id="chemical-source" href="https://pubchem.ncbi.nlm.nih.gov/compound/5793" target="_blank" rel="noopener noreferrer">Tham khảo cấu trúc trên PubChem ↗</a>
+        </aside>
+      </div>
+    </section>
+    <section id="quiz" class="quiz-section">
+      <div class="section-heading"><div><h2>Tự kiểm tra kiến thức</h2><p id="quiz-context">Trả lời câu hỏi về phân tử đang chọn.</p></div><button id="quiz-reset" class="secondary-btn">Làm lại</button></div>
+      <article class="panel quiz-panel">
+        <div class="quiz-head"><div><span id="quiz-progress-text">Câu 1/3</span><div class="progress-track"><div id="quiz-progress-bar"></div></div></div><span id="quiz-score" class="score-pill">0/0 đúng</span></div>
+        <h3 id="question-text"></h3>
+        <div id="quiz-options" class="quiz-options" role="group" aria-label="Các phương án trả lời"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
+        <div class="quiz-footer"><button id="quiz-prev" class="secondary-btn">← Câu trước</button><button id="quiz-next" class="primary-btn">Câu tiếp theo →</button></div>
+      </article>
+    </section>
+    <section id="guide" class="guide-section">
+      <div class="section-heading"><div><h2>Cách trải nghiệm AR</h2><p>Dùng điện thoại tương thích để đưa mô hình vào không gian thực.</p></div></div>
+      <div class="guide-grid">
+        <article class="guide-card"><span class="step-icon" aria-hidden="true">↗</span><h3>Mở liên kết HTTPS</h3><p>Truy cập website trên trình duyệt của thiết bị di động, không cần tạo tài khoản học sinh.</p></article>
+        <article class="guide-card"><span class="step-icon" aria-hidden="true">◈</span><h3>Kích hoạt AR</h3><p>Chọn mô hình có sẵn, nhấn Trải nghiệm AR và cho phép camera khi hệ thống yêu cầu.</p></article>
+        <article class="guide-card"><span class="step-icon" aria-hidden="true">⊙</span><h3>Quan sát mô hình</h3><p>Hướng camera về một mặt phẳng, đặt và quan sát phân tử. Nếu AR không khả dụng, tiếp tục xem ở chế độ 3D.</p></article>
+      </div>
+      <details class="compatibility"><summary>Thiết bị hỗ trợ, dữ liệu mô hình và quyền riêng tư</summary><p>WebXR cần HTTPS và trình duyệt có hỗ trợ. Trên Android có thể dùng WebXR/Scene Viewer; trên iOS tương thích dùng Quick Look. Tệp GLB trong thư mục models có thể được chia sẻ qua đường dẫn công khai; tệp nạp từ thiết bị chỉ để xem trước 3D. Ứng dụng không đăng nhập, không thu thập điểm số hoặc tải file cá nhân lên máy chủ. Phiên ôn tập lưu trong bộ nhớ trang và được đặt lại khi tải lại.</p></details>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><strong>Chemistry AR Lab</strong><span>Học liệu tương tác Hóa học THPT · Không cần đăng nhập</span></div></footer>
+</body>
+</html>
